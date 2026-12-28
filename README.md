@@ -60,8 +60,8 @@ Download the file, make it executable, run it:
 
 ```bash
 chmod +x cvesniff
-./cvesniff --doctor
-./cvesniff --selftest
+./cvesniff.py --doctor
+./cvesniff.py --selftest
 ```
 
 Or invoke it through the interpreter, with no chmod:
@@ -102,18 +102,18 @@ requests per 30 seconds.
 
 ```bash
 # 1. map a scan file: per host:port, which CVEs are plausible, and why
-./cvesniff -map scan.xml --map-infer --max-per-product 40 --map-out out/map.json
+./cvesniff.py -map scan.xml --map-infer --max-per-product 40 --map-out out/map.json
 
 # 2. check the strongest leads against the live banner
-./cvesniff -cv out/map.json --cv-out out/verify.json --cv-journal out/verify.journal.jsonl
+./cvesniff.py -cv out/map.json --cv-out out/verify.json --cv-journal out/verify.journal.jsonl
 ```
 
 ```bash
 # five CVEs mentioning OpenSSL, newest kept, to the screen
-./cvesniff -kw "openssl" -l 5 -dbn --list-only
+./cvesniff.py -kw "openssl" -l 5 -dbn --list-only
 
 # one product, enriched, dumped as JSON
-./cvesniff -prod apache:http_server:2.4.49 -cs HIGH -cs CRITICAL \
+./cvesniff.py -prod apache:http_server:2.4.49 -cs HIGH -cs CRITICAL \
     -dbn -epss -kev -edb -d -df json -dp out/apache
 ```
 
@@ -214,20 +214,20 @@ before any request is made.
 **Recent CRITICAL CVEs, enriched, newest-first by EPSS, to JSON.**
 
 ```bash
-./cvesniff -sd 2026-01-01 -ed 2026-06-30 -cs CRITICAL \
+./cvesniff.py -sd 2026-01-01 -ed 2026-06-30 -cs CRITICAL \
     -l 200 -dbn -epss -kev --sort epss -d -df json -dp out/crit
 ```
 
 **One product, one version: "what could affect this build".**
 
 ```bash
-./cvesniff -prod apache:http_server:2.4.49 -dbn -edb -epss -kev --sort poc -d -ds -df table
+./cvesniff.py -prod apache:http_server:2.4.49 -dbn -edb -epss -kev --sort poc -d -ds -df table
 ```
 
 **Keep only CVEs with a real Exploit-DB entry.**
 
 ```bash
-./cvesniff -prod apache:http_server:2.4.49 -dbn -edb --edb-only -d -ds -df table
+./cvesniff.py -prod apache:http_server:2.4.49 -dbn -edb --edb-only -d -ds -df table
 ```
 
 `--edb-only` demands an Exploit-DB file (id, title, path, verified flag); it is
@@ -236,7 +236,7 @@ stronger evidence than the `pocexist` reference heuristic.
 **Keyword sweep, compact TSV, resumable.**
 
 ```bash
-./cvesniff -kw "authentication bypass" -cs HIGH -cs CRITICAL -l 300 -dbn --list-only -dp out/authbypass
+./cvesniff.py -kw "authentication bypass" -cs HIGH -cs CRITICAL -l 300 -dbn --list-only -dp out/authbypass
 ```
 
 One Ctrl-C stops cleanly and writes a checkpoint; re-run the same command with
@@ -246,46 +246,46 @@ One Ctrl-C stops cleanly and writes a checkpoint; re-run the same command with
 
 ```bash
 nmap -sV -oX scan.xml 10.0.0.5
-./cvesniff -map scan.xml --map-infer --max-per-product 40 --map-out out/map.json
+./cvesniff.py -map scan.xml --map-infer --max-per-product 40 --map-out out/map.json
 ```
 
 **Add nuclei findings as evidence (still not confirmation).**
 
 ```bash
 nuclei -u https://10.0.0.5 -jsonl -o nuclei.jsonl
-./cvesniff -map scan.xml --map-findings nuclei.jsonl --map-out out/map.json
+./cvesniff.py -map scan.xml --map-findings nuclei.jsonl --map-out out/map.json
 ```
 
 **Verify the mapped candidates against the live banners.**
 
 ```bash
-./cvesniff -cv out/map.json --cv-out out/verify.json --cv-journal out/verify.journal.jsonl
+./cvesniff.py -cv out/map.json --cv-out out/verify.json --cv-journal out/verify.journal.jsonl
 ```
 
 **Print the manual check for the top 10, sending nothing.**
 
 ```bash
-./cvesniff -cv out/map.json --cv-list --cv-top 10
+./cvesniff.py -cv out/map.json --cv-list --cv-top 10
 ```
 
 **Frame all third-party text for a downstream agent.**
 
 ```bash
-./cvesniff -kw "confluence" -l 20 -dbn -d -df json -dp out/conf -env
+./cvesniff.py -kw "confluence" -l 20 -dbn -d -df json -dp out/conf -env
 ```
 
 **Offline enrichment: a local KEV catalog and a local EDB index.**
 
 ```bash
-./cvesniff -kw "openssl" -l 50 -dbn -kev --kev-file kev.json --edb --edb-index edb.csv --list-only
+./cvesniff.py -kw "openssl" -l 50 -dbn -kev --kev-file kev.json --edb --edb-index edb.csv --list-only
 ```
 
 **Intel lookups (each one is a third-party disclosure).**
 
 ```bash
-./cvesniff -oui 28:6F:B9:AA:BB:CC -ds -df table
-./cvesniff -exif evidence.jpg -df json -dp out/intel -env
-./cvesniff -vt https://suspect.example/login -ds -df table
+./cvesniff.py -oui 28:6F:B9:AA:BB:CC -ds -df table
+./cvesniff.py -exif evidence.jpg -df json -dp out/intel -env
+./cvesniff.py -vt https://suspect.example/login -ds -df table
 ```
 
 `-oui` is local after the IEEE table is downloaded once. `-vt` and `-wigle`
@@ -575,11 +575,11 @@ record. `--cv-verify-journal` reports a modified line, a removed line, a
 truncated tail or a broken link and exits 1.
 
 ```bash
-./cvesniff -cv out/map.json --cv-out out/verify.json --cv-journal out/verify.journal.jsonl
-./cvesniff -cv out/map.json --cv-list --cv-top 10
-./cvesniff -cv out/map.json --cv-json --cv-top 5
-./cvesniff --cv-verify-journal out/verify.journal.jsonl
-./cvesniff -cv out/map.json --cv-tier product_only --cv-authorized --cv-hosts 10.0.0.0/24
+./cvesniff.py -cv out/map.json --cv-out out/verify.json --cv-journal out/verify.journal.jsonl
+./cvesniff.py -cv out/map.json --cv-list --cv-top 10
+./cvesniff.py -cv out/map.json --cv-json --cv-top 5
+./cvesniff.py --cv-verify-journal out/verify.journal.jsonl
+./cvesniff.py -cv out/map.json --cv-tier product_only --cv-authorized --cv-hosts 10.0.0.0/24
 ```
 
 ## Long pulls: checkpoints and `--resume`
@@ -622,9 +622,9 @@ run printed.
 | byte-compile | `python3 -m py_compile cvesniff` | pass |
 | Python 3.9 grammar | `ast.parse(..., feature_version=(3, 9))` | pass |
 | static type check | `npx pyright cvesniff` | 0 errors, 0 warnings |
-| environment report | `./cvesniff --doctor` | `result: ok`; inline logger + urllib transport |
-| offline self-checks | `./cvesniff --selftest` | `20/20 passed` (inline and synlog backends) |
-| default-run network | `./cvesniff -kw "apache http server" -l 5 -dbn --list-only` | 5 rows; init log confirms NVD-only (no PoC fetch) |
+| environment report | `./cvesniff.py --doctor` | `result: ok`; inline logger + urllib transport |
+| offline self-checks | `./cvesniff.py --selftest` | `20/20 passed` (inline and synlog backends) |
+| default-run network | `./cvesniff.py -kw "apache http server" -l 5 -dbn --list-only` | 5 rows; init log confirms NVD-only (no PoC fetch) |
 | all dump formats | `-df json/jsonl/csv/table/html/php/list` | 7/7 files written |
 | product + enrichment | `-prod apache:http_server:2.4.49 -l 10 -dbn -epss -kev -edb` | 10 records; EPSS 10/10; KEV catalog 1870 entries (2026.12.28); EDB 47182 rows, 6 matched |
 | map (nmap XML) | `-map scan.xml --map-infer --max-per-product 40` | 3 services, 40 CVEs examined, 108 candidates, all `range` |
