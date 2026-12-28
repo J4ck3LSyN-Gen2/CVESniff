@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cvesniff"
+# Version is read from cvesniff.__version__ at build time: one source, no drift.
+dynamic = ["version"]
+description = "Bulk CVE retrieval from NVD with PoC/EPSS/KEV/Exploit-DB enrichment, scan-to-CVE target mapping and banner-based candidate verification."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "J4ck3LSyN" }]
+keywords = ["cve", "nvd", "vulnerability", "recon", "epss", "kev", "exploit-db"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Security",
+    "Topic :: System :: Networking :: Monitoring",
+]
+# The tool is standard library only; everything below is optional.
+dependencies = []
+
+[project.optional-dependencies]
+# Full feature set: leveled colour logging, the httpx transport and -exif.
+full = [
+    "synlog>=1.1.0",
+    "httpx>=0.27",
+    "Pillow>=10.0",
+]
+# Headless/CI shape: no logging backend, no image parsing.
+minimal = []
+
+[project.urls]
+Homepage = "https://github.com/J4ck3LSyN-Gen2/cvesniff"
+Issues = "https://github.com/J4ck3LSyN-Gen2/cvesniff/issues"
+
+# One module, one console script. `pip install .` gives you `cvesniff` on PATH;
+# `python3 cvesniff.py` works from a checkout with no install at all.
+[project.scripts]
+cvesniff = "cvesniff:csniffinit"
+
+[tool.setuptools]
+py-modules = ["cvesniff"]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = { attr = "cvesniff.__version__" }
