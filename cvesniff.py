@@ -173,7 +173,7 @@ class config:
     keyless_rate: tuple = (30, 5)    # NVD keyless limit: 5 requests / 30s
     keyed_rate: tuple = (30, 50)     # NVD keyed limit: 50 requests / 30s  (with apiKey)
     srcs: List[str] = field(default_factory=lambda: [
-        "https://raw.githubusercontent.com/J4ck3LSyN-Gen2/PoC-in-GitHub-ATLAS/refs/heads/master/README.md",
+        "https://raw.githubusercontent.com/nomi-sec/PoC-in-GitHub/refs/heads/master/README.md",
         "https://www.thehackerwire.com/",
         "https://fedisecfeeds.github.io/",
         "https://packetstormsecurity.com/",
