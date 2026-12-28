@@ -83,7 +83,7 @@ python3 cvesniff.py -kw "openssl" -l 5 -dbn --list-only
 Download the file, make it executable, run it:
 
 ```bash
-chmod +x cvesniff
+chmod +x cvesniff.py
 ./cvesniff.py --doctor
 ./cvesniff.py --selftest
 ```
@@ -91,15 +91,15 @@ chmod +x cvesniff
 Or invoke it through the interpreter, with no chmod:
 
 ```bash
-python3 cvesniff --doctor
-python3 cvesniff -kw "openssl" -l 5 -dbn --list-only
+python3 cvesniff.py --doctor
+python3 cvesniff.py -kw "openssl" -l 5 -dbn --list-only
 ```
 
 As a `cvesniff` command on PATH, from a checkout:
 
 ```bash
 python3 -m pip install .
-cvesniff --doctor
+cvesniff.py --doctor
 ```
 
 Editable, for development, and with the optional extras:
@@ -643,9 +643,9 @@ run printed.
 
 | Check | Command | Result |
 |-------|---------|--------|
-| byte-compile | `python3 -m py_compile cvesniff` | pass |
+| byte-compile | `python3 -m py_compile cvesniff.py` | pass |
 | Python 3.9 grammar | `ast.parse(..., feature_version=(3, 9))` | pass |
-| static type check | `npx pyright cvesniff` | 0 errors, 0 warnings |
+| static type check | `npx pyright cvesniff.py` | 0 errors, 0 warnings |
 | environment report | `./cvesniff.py --doctor` | `result: ok`; inline logger + urllib transport |
 | offline self-checks | `./cvesniff.py --selftest` | `20/20 passed` (inline and synlog backends) |
 | default-run network | `./cvesniff.py -kw "apache http server" -l 5 -dbn --list-only` | 5 rows; init log confirms NVD-only (no PoC fetch) |
@@ -688,7 +688,7 @@ No known open defects in 0.7.1.
 ## Repository layout
 
 ```text
-cvesniff              the tool: one file, stdlib only, all four modes
+cvesniff.py              the tool: one file, stdlib only, all four modes
 README.md             this file
 pyproject.toml        packaging: installs the script, optional extras, metadata
 .gitignore            runtime and build artefacts
