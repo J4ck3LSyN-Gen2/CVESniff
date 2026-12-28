@@ -56,6 +56,30 @@ A bare interpreter is a supported configuration, not a degraded one:
 
 ## Install
 
+Pull the repo:
+
+```bash
+git clone https://github.com/J4ck3LSyN-Gen2/CVESniff.git
+cd CVESniff
+```
+
+Create a venv if needed:
+
+```bash
+python3 -m venv venv && \ 
+  # source venv/bin/activate or ...
+  venv/bin/pip install --upgrade pip
+  venv/bin/pip install -r requirements.txt
+```
+
+For Zero-Installation/Pure Python:  
+
+```bash
+python3 cvesniff.py --doctor
+python3 cvesniff.py --selftest
+python3 cvesniff.py -kw "openssl" -l 5 -dbn --list-only
+```
+
 Download the file, make it executable, run it:
 
 ```bash
