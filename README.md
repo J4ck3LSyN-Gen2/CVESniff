@@ -69,7 +69,7 @@ Create a venv if needed:
 python3 -m venv venv && \ 
   # source venv/bin/activate or ...
   venv/bin/pip install --upgrade pip
-  venv/bin/pip install -r requirements.txt
+  venv/bin/pip install -r requirements.txt # if your want all the things
 ```
 
 For Zero-Installation/Pure Python:  
